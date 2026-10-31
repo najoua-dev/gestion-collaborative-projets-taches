@@ -1,0 +1,75 @@
+<h2>Inscription</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <!-- Nom -->
+  <div>
+    <label>Nom :</label>
+    <input type="text" formControlName="nom">
+    <div *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid" style="color:red">
+      Nom requis
+    </div>
+  </div>
+
+  <!-- Prénom -->
+  <div>
+    <label>Prénom :</label>
+    <input type="text" formControlName="prenom">
+    <div *ngIf="form.get('prenom')?.touched && form.get('prenom')?.invalid" style="color:red">
+      Prénom requis
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label>Email :</label>
+    <input type="email" formControlName="email">
+    <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" style="color:red">
+      <div *ngIf="form.get('email')?.errors?.['required']">Email requis</div>
+      <div *ngIf="form.get('email')?.errors?.['email']">Email invalide</div>
+    </div>
+  </div>
+
+  <!-- Mot de passe -->
+  <div>
+    <label>Mot de passe :</label>
+    <input type="password" formControlName="password">
+    <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid" style="color:red">
+      Mot de passe requis
+    </div>
+  </div>
+  <!-- Confirmer Mot de passe -->
+    <div>
+        <label>Confirmer mot de passe :</label>
+        <input type="password" formControlName="confirmPassword">
+
+        <div *ngIf="form.get('confirmPassword')?.touched && form.get('confirmPassword')?.invalid" style="color:red">
+            Confirmation requise
+        </div>
+
+        <div *ngIf="form.errors?.['notMatching'] && form.get('confirmPassword')?.touched" style="color:red">
+            Les mots de passe ne correspondent pas
+        </div>
+    </div>
+
+  <!-- Date naissance -->
+  <div>
+    <label>Date de naissance :</label>
+    <input type="date" formControlName="date_naissance">
+  </div>
+
+  <!-- Téléphone -->
+  <div>
+    <label>Téléphone :</label>
+    <input type="text" formControlName="numero_telephone">
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">S'inscrire</button>
+</form>
+
+<p style="color:red" *ngIf="errorMessage">{{ errorMessage }}</p>
+<p style="color:green" *ngIf="successMessage">{{ successMessage }}</p>
+
+<p>
+  Déjà un compte ? <a routerLink="/login">Se connecter</a>
+</p>

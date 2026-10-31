@@ -1,0 +1,150 @@
+
+<app-sidebar></app-sidebar>
+
+<div class="dashboard-main" style="margin-left:300px; padding:20px;">
+  <div class="header">
+    <h2>Tableau de Bord Collaboratif</h2>
+  </div>
+
+  <hr>
+
+  <section class="project-actions">
+    <button *ngIf="!showProjectForm" (click)="showProjectForm = true" class="btn-primary">
+      + Créer un nouveau projet
+    </button>
+
+    <div *ngIf="showProjectForm" class="form-container">
+      <h3>Nouveau Projet</h3>
+      <form [formGroup]="projectForm" (ngSubmit)="onSubmitProject()">
+        <div class="form-group">
+          <label>Titre du projet :</label>
+          <input type="text" formControlName="titre" placeholder="Ex: Refonte Site Web">
+        </div>
+
+        <div class="form-group">
+          <label>Description :</label>
+          <textarea formControlName="description" placeholder="Objectifs du projet..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Date d'échéance :</label>
+          <input type="date" formControlName="delai">
+          <div *ngIf="projectForm.get('delai')?.errors as errors" class="error">
+            <div style="color:red" *ngIf="errors['required']">La date est obligatoire.</div>
+            <div style="color:red" *ngIf="errors['pastDate']">La date doit être aujourd'hui ou dans le futur.</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="projectForm.invalid" class="btn-success">Enregistrer</button>
+          <button type="button" (click)="cancelCreation()" class="btn-cancel">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <table class="project-table" border="1">
+    <thead>
+      <tr>
+        <th>Projet</th>
+        <th>Statut</th>
+        <th>Avancement</th>
+        <th>Tâches & Gestion</th>
+        <th>Délai</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let projet of projets">
+        <td>
+          <strong>{{ projet.titre }}</strong><br>
+          <small>Créé le : {{ projet.date_creation | date:'dd/MM/yyyy' }}</small><br>
+          <button (click)="viewDetails(projet.id_projet)">Détails</button>
+        </td>
+
+        <td>
+          <span class="badge">{{ projet.statut }}</span>
+        </td>
+
+        <td>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="getAvancement(projet)"></div>
+          </div>
+          {{ getAvancement(projet) }}%
+        </td>
+
+        <td>
+          <button (click)="openTaskForm(projet.id_projet)" class="btn-small">+ Tâche</button>
+          <div *ngIf="showTaskFormForProject === projet.id_projet" class="task-form">
+              <form [formGroup]="taskForm" (ngSubmit)="submitTask(projet.id_projet)">
+                <input type="text" formControlName="titre" placeholder="Titre de la tâche">
+
+                <textarea formControlName="description" placeholder="Description de la tâche"></textarea>
+
+                <button type="submit">Créer</button>
+                <button type="button" (click)="cancelTaskCreation()">Annuler</button>
+              </form>
+            </div>
+
+          <ul class="task-list">
+            <li *ngFor="let tache of getTachesSorted(projet)">
+              <div class="task-item">
+                <input type="checkbox" 
+                       *ngIf="tache.id_user === currentUser?.id_user"
+                       [checked]="tache.statut === 'Terminé'"
+                       [disabled]="tache.statut === 'Terminé'"
+                       (change)="markAsDone(tache, projet)">
+                
+                <span [class.done]="tache.statut === 'Terminé'">{{ tache.titre }}</span>
+                
+                <small class="assigned-user">
+                  ({{ tache.id_user ? (tache.prenom + ' ' + tache.nom) : 'Non assignée' }})
+                </small>
+                <button 
+                  *ngIf="projet.id_createur === currentUser?.id_user 
+                        && tache.id_user 
+                        && tache.statut !== 'Terminé'"
+                  (click)="unassignTache(tache)"
+                  class="btn-unassign">
+                  Retirer
+                </button>
+
+                <div *ngIf="!tache.id_user" class="assign-zone">
+                  <select [(ngModel)]="tache.tempSelectedUser">
+                    <option *ngFor="let member of projet.membres" [value]="member.id_user">
+                      {{ member.prenom }} {{ member.nom }}
+
+                    </option>
+                  </select>
+                  <button (click)="assignTache(tache,projet)">Assigner</button>
+                </div>
+              </div>
+               <button (click)="deleteTask(tache, projet)" 
+                      [disabled]="tache.id_user || tache.statut==='Terminé'">
+                Supprimer
+              </button>
+            </li>
+          </ul>
+        </td>
+
+        <td [class.overdue]="!isFutureDate(projet.delai)">
+          {{ projet.delai | date:'dd/MM/yyyy' }}
+        </td>
+
+        <td>
+          <div *ngIf="projet.id_createur === currentUser?.id_user">
+            <button (click)="addMember(projet)">+ Ajouter Membre</button>
+            <button (click)="editProject(projet)">Modifier</button>
+            <button (click)="deleteProject(projet)"
+              *ngIf="projet.id_createur === currentUser?.id_user"
+              [disabled]="!canDeleteProject(projet)">
+              Supprimer
+            </button>
+
+          </div>
+          <small>{{ projet.membres?.length || 0 }} membre(s)</small>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

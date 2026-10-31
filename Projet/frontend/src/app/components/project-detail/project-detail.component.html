@@ -1,0 +1,30 @@
+<app-sidebar></app-sidebar>
+
+<div class="project-detail-container"style="margin-left:300px; padding:20px;" >
+  <button (click)="goBack()">⬅ Retour</button>
+
+  <div class="project-main">
+    <div class="project-info">
+      <h2>Titre : {{ projet?.titre }}</h2>
+      <p>Description : {{ projet?.description }}</p>
+      <p><strong>Statut :</strong> {{ projet?.statut }}</p>
+      <p><strong>Date d'échéance :</strong> {{ projet?.delai | date:'dd/MM/yyyy' }}</p>
+    </div>
+
+    <div class="project-members">
+      <h3>Membres</h3>
+      <ul>
+        <li *ngFor="let member of projet.membres">
+          {{ member.prenom }} {{ member.nom }} - {{ member.email }} - {{ member.numero_telephone }}
+        </li>
+      </ul>
+    </div>
+    <h3>Taches</h3>
+    <div *ngFor="let tache of projet.taches" class="task-card">
+  <h4>{{ tache.titre }}</h4>
+  <p class="task-desc">{{ tache.description || 'Pas de description' }}</p>
+  <small>Statut : {{ tache.statut }}</small>
+</div>
+
+  </div>
+</div>

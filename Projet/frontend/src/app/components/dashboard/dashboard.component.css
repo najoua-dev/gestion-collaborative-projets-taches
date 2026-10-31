@@ -1,0 +1,249 @@
+/* Conteneur principal */
+.dashboard-main {
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  padding: 20px 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header h2 {
+  color: #d9534f;
+  margin-bottom: 15px;
+}
+
+/* Boutons principaux */
+button,
+.btn-primary,
+.btn-success,
+.btn-cancel,
+.btn-small,
+.btn-unassign {
+  border: none;
+  border-radius: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+/* Bouton créer projet */
+.btn-primary {
+  background-color: #d9534f;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.btn-primary:hover {
+  background-color: #c9302c;
+}
+
+/* Bouton enregistrer projet */
+.btn-success {
+  background-color: #5cb85c;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #4cae4c;
+}
+
+/* Bouton annuler */
+.btn-cancel {
+  background-color: #aaa;
+  color: white;
+  margin-left: 10px;
+}
+
+.btn-cancel:hover {
+  background-color: #888;
+}
+
+/* Petits boutons (tâches, retirer) */
+.btn-small, .btn-unassign {
+  background-color: #d9534f;
+  color: white;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.btn-small:hover,
+.btn-unassign:hover {
+  background-color: #c9302c;
+}
+
+/* Formulaires */
+.form-container {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.form-container h3 {
+  color: #d9534f;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #d9534f;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+/* Tableau des projets */
+.project-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.project-table th,
+.project-table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.project-table th {
+  background-color: #d9534f;
+  color: white;
+}
+
+.project-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.project-table tr:hover {
+  background-color: #ffeaea;
+}
+
+/* Badge statut */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background-color: #5bc0de;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Progress bar */
+.progress-bar {
+  width: 100%;
+  height: 15px;
+  background-color: #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #76b04d;
+  width: 0%;
+  transition: width 0.5s ease-in-out;
+}
+
+/* Tâches */
+.task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.task-item input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.task-item span.done {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.task-item .assigned-user {
+  margin-left: 5px;
+  font-size: 12px;
+  color: #666;
+}
+
+.assign-zone {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.assign-zone select {
+  flex: 1;
+}
+
+/* Tâches formulaire */
+.task-form {
+  background-color: #f9f9f9;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.task-form input,
+.task-form textarea {
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.task-form button {
+  background-color: #d9534f;
+  color: white;
+  margin-right: 5px;
+}
+
+.task-form button:hover {
+  background-color: #c9302c;
+}
+
+/* Date dépassée */
+.overdue {
+  color: red;
+  font-weight: bold;
+}

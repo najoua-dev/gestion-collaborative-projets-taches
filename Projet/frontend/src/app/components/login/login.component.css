@@ -1,0 +1,92 @@
+/* Style général du formulaire */
+form {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+/* Titre du formulaire */
+h2 {
+  text-align: center;
+  color: #d9534f;
+  margin-bottom: 20px;
+}
+
+/* Styles des labels et inputs */
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+/* Changement de bordure au focus */
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: #d9534f;
+  outline: none;
+}
+
+/* Bouton */
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #d9534f;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Désactivation du bouton */
+button:disabled {
+  background-color: #e79996;
+  cursor: not-allowed;
+}
+
+/* Hover sur le bouton */
+button:hover:not(:disabled) {
+  background-color: #c9302c;
+}
+
+/* Messages d'erreur */
+div[style*="color:red"] {
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* Lien inscription */
+p a {
+  color: #d9534f;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+
+/* Texte d'erreur global */
+p[style*="color:red"] {
+  text-align: center;
+  font-weight: bold;
+}
